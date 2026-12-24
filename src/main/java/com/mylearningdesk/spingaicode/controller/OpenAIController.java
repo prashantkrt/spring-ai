@@ -2,6 +2,8 @@ package com.mylearningdesk.spingaicode.controller;
 
 import com.mylearningdesk.spingaicode.service.OpenAIService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -12,13 +14,41 @@ public class OpenAIController {
     private OpenAIService openAIService;
 
     @GetMapping("/response/{prompt}")
-    public String getResponse(@PathVariable("prompt") String prompt) {
-        return openAIService.getResponseFromOpenAI(prompt);
+    public ResponseEntity<String> getResponse(@PathVariable("prompt") String prompt) {
+        if (prompt == null || prompt.isBlank()) {
+            return ResponseEntity.badRequest()
+                    .body("Prompt cannot be empty");
+        }
+        String response = openAIService.getResponseFromOpenAI(prompt);
+        if (response == null || response.isBlank()) {
+            return ResponseEntity.noContent().build();
+        }
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
     @GetMapping("/response/chat-client/{prompt}")
-    public String getResponseFromChatClient(@PathVariable(name = "prompt",required = true) String prompt) {
-        return openAIService.getResponseFromChatClient(prompt);
+    public ResponseEntity<String> getResponseFromChatClient(@PathVariable(name = "prompt", required = true) String prompt) {
+        if (prompt == null || prompt.isBlank()) {
+            return new ResponseEntity<>("Prompt cannot be empty", HttpStatus.BAD_REQUEST);
+        }
+        String response = openAIService.getResponseFromChatClient(prompt);
+        if (response == null || response.isBlank()) {
+            return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+        }
+        return ResponseEntity.ok(response);
+    }
+
+
+    @GetMapping("/response/chat-client/metadata/{prompt}")
+    public ResponseEntity<String> getResponseWithMetadata(@PathVariable(name = "prompt", required = true) String prompt) {
+        if (prompt == null || prompt.isBlank()) {
+            return ResponseEntity.badRequest().build();
+        }
+        String response = openAIService.getResponseWithMetadata(prompt);
+        if (response == null || response.isBlank()) {
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.ok(response);
     }
 
 }
