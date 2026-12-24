@@ -16,9 +16,9 @@ public class OpenAIController {
         return openAIService.getResponseFromOpenAI(prompt);
     }
 
-    @GetMapping("/response/{model}/{prompt}")
-    public String getResponse(@PathVariable(name="model",required = true) String model, @PathVariable(name = "prompt",required = true) String prompt) {
-        return openAIService.getResponseFromOpenAI(prompt);
+    @GetMapping("/response/chat-client/{prompt}")
+    public String getResponseFromChatClient(@PathVariable(name = "prompt",required = true) String prompt) {
+        return openAIService.getResponseFromChatClient(prompt);
     }
 
 }
