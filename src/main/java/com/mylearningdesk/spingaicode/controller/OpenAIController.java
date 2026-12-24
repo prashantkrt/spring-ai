@@ -1,6 +1,5 @@
 package com.mylearningdesk.spingaicode.controller;
 
-
 import com.mylearningdesk.spingaicode.service.OpenAIService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
