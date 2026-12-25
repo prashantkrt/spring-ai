@@ -1,6 +1,6 @@
-package com.mylearningdesk.spingaicode.controller;
+package com.mylearningdesk.springai.controller;
 
-import com.mylearningdesk.spingaicode.service.OpenAIService;
+import com.mylearningdesk.springai.service.OpenAIService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

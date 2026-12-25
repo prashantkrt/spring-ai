@@ -1,6 +1,6 @@
-package com.mylearningdesk.spingaicode.service.impl;
+package com.mylearningdesk.springai.service.impl;
 
-import com.mylearningdesk.spingaicode.service.OpenAIService;
+import com.mylearningdesk.springai.service.OpenAIService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;

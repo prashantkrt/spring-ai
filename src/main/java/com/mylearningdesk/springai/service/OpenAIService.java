@@ -1,4 +1,4 @@
-package com.mylearningdesk.spingaicode.service;
+package com.mylearningdesk.springai.service;
 
 public interface OpenAIService {
     public String getResponseFromOpenAI(String prompt);
