@@ -30,3 +30,19 @@ out/
 
 ### VS Code ###
 .vscode/
+# Maven
+/target/
+
+# Old Gradle build output
+/build/
+
+# IntelliJ IDEA
+/.idea/
+*.iml
+/out/
+
+# Compiled Java files
+*.class
+
+# macOS
+.DS_Store
