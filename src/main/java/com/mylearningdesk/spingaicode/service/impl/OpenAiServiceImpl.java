@@ -4,6 +4,9 @@ import com.mylearningdesk.spingaicode.service.OpenAIService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
+import org.springframework.ai.chat.memory.ChatMemory;
+import org.springframework.ai.chat.memory.MessageWindowChatMemory;
 import org.springframework.ai.chat.metadata.Usage;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.model.Generation;
@@ -23,8 +26,13 @@ public class OpenAiServiceImpl implements OpenAIService {
 
     private ChatClient chatClient;
 
-    public OpenAiServiceImpl(OpenAiChatModel chatModel) {
-        chatClient = ChatClient.create(chatModel);
+    ChatMemory chatMemory = MessageWindowChatMemory.builder()
+            .maxMessages(50) // max number of messages to store in memory
+            .build();
+    public OpenAiServiceImpl(ChatClient.Builder chatClientBuilder) {
+        chatClient = chatClientBuilder
+                .defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory)
+                .build()).build();
     }
 
     //- Flow:
