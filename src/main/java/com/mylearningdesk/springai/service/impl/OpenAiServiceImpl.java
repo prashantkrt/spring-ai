@@ -10,12 +10,16 @@ import org.springframework.ai.chat.memory.MessageWindowChatMemory;
 import org.springframework.ai.chat.metadata.Usage;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.model.Generation;
+import org.springframework.ai.chat.prompt.Prompt;
+import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @Component
 public class OpenAiServiceImpl implements OpenAIService {
@@ -119,5 +123,26 @@ public class OpenAiServiceImpl implements OpenAIService {
         // Generation 1: Java is a programming language...
         // Generation 2: Java is widely used for backend development...
         // Generation 3: Java supports object-oriented programming...
+    }
+
+
+    // Prompt Template Usage example: Recommend users based on the users need.
+    @Override
+    public String getRecommendation(String type, String year, String language) {
+        String promptTemplateString = """
+                I wanted to watch a {type} movie tonight with imdb rating above 8.0+ and released after {year}.
+                I prefer movies in {language}. Can you recommend some good options for me?
+                Also please suggest not more than 3 movies with the duration details and a brief description of each movie.
+                """;
+        PromptTemplate promptTemplate = new PromptTemplate(promptTemplateString);
+        Map<String, Object> params = new HashMap<>();
+        params.put("type", type);
+        params.put("year", year);
+        params.put("language", language);
+        Prompt prompt = promptTemplate.create(params);
+        return chatClient
+                .prompt(prompt)
+                .call()
+                .content();
     }
 }

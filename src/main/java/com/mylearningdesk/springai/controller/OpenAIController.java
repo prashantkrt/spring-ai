@@ -13,6 +13,7 @@ public class OpenAIController {
     @Autowired
     private OpenAIService openAIService;
 
+    // ChatModel example
     @GetMapping("/response/{prompt}")
     public ResponseEntity<String> getResponse(@PathVariable("prompt") String prompt) {
         if (prompt == null || prompt.isBlank()) {
@@ -26,6 +27,7 @@ public class OpenAIController {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
+    //chat-client example
     @GetMapping("/response/chat-client/{prompt}")
     public ResponseEntity<String> getResponseFromChatClient(@PathVariable(name = "prompt", required = true) String prompt) {
         if (prompt == null || prompt.isBlank()) {
@@ -38,7 +40,7 @@ public class OpenAIController {
         return ResponseEntity.ok(response);
     }
 
-
+    // Method to get response with metadata
     @GetMapping("/response/chat-client/metadata/{prompt}")
     public ResponseEntity<String> getResponseWithMetadata(@PathVariable(name = "prompt", required = true) String prompt) {
         if (prompt == null || prompt.isBlank()) {
@@ -50,4 +52,19 @@ public class OpenAIController {
         }
         return ResponseEntity.ok(response);
     }
+
+    // Recommend users based on the users need.
+    // PromptTemplate example
+    @PostMapping("/response/chat-client/recommend")
+    public ResponseEntity<String> getRecommendationWithPromptTemplate(
+            @RequestParam(name = "type", required = false) String type,
+            @RequestParam(name = "year", required = false) String year,
+            @RequestParam(name = "language", required = false) String language) {
+        String response = openAIService.getRecommendation(type, year, language);
+        if (response == null || response.isBlank()) {
+            return new ResponseEntity<>("No recommendation found", HttpStatus.NO_CONTENT);
+        }
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
 }
