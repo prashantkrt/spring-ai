@@ -1,0 +1,205 @@
+Embeddings are a way to convert text into numbers so that AI can understand how similar two pieces of text are.
+In simple words, embeddings help AI understand the meaning of text, not just the exact words.
+
+Example of numerical representation (illustrative only)
+Sentence 1
+"I love Java programming."
+[0.21, 0.85, 0.42, 0.67]
+
+Sentence 2
+"I enjoy coding in Java."
+[0.23, 0.82, 0.45, 0.64]
+
+Sentence 3
+"I like eating pizza."
+[0.91, 0.12, 0.76, 0.31]
+
+================================================================================
+Step 1: You upload an image
+Step 2: Image is given to an image model
+The model analyses the image and identifies visual information such as:
+- Dog
+- Colour
+- Shape
+- Objects
+- Background
+Step 3: Image model converts it into numerical values
+Image
+  |
+  v
+Image Embedding Model
+  |
+  v
+[0.23, 0.67, 0.89, 0.12, ...] => These numbers are called an image embedding vector.
+Store it in a vector database
+The database can store:
+- Image embedding (numbers)
+- Original image or its location
+- Image description or other metadata
+=================================================================================
+
+
+Vectors: A vector is simply a list of numbers.
+Computers work with numerical data. Converting text into numbers allows AI to perform mathematical calculations and compare meanings.
+A vector database is a database that can store vectors and search for similar ones.
+
+
+Similarity score	General interpretation
+0.95	             Very similar
+0.80	             Quite similar
+0.50	             Some similarity
+0.10	             Very little similarity
+-0.20	             Opposing directions
+
+
+
+How are you?
+       ↓
+Embedding Model
+       ↓
+[0.25, 0.81, 0.34, 0.67, 0.12] => These numbers are called a Vector.
+- Embedding = The conversion process.
+- Vector = The list of numbers generated.
+
+What do these numbers actually do?
+Imagine you have these sentences:
+1. How are you?   => closer
+2. How have you been? => closer
+3. What is the weather today?
+
+The embedding model converts all three into vectors.
+The vectors for sentences 1 and 2 will generally be closer in meaning than sentence 1 and sentence 3.
+
+Why?
+Because:
+- "How are you?"
+- "How have you been?"
+Both are asking about someone's well-being.
+
+The numbers help the computer compare their meanings.
+
+
+full steps :
+HOW EMBEDDINGS WORK – STEP BY STEP
+==================================
+
+Step 1: User enters text
+------------------------
+Input: "How are you?"
+
+Step 2: Embedding Model
+-----------------------
+The embedding model converts the input text into numbers.
+
+Step 3: Vector
+--------------
+Example:
+[0.25, 0.81, 0.34, 0.67, ...]
+This list of numbers is called a VECTOR.
+
+Step 4: Vector Database
+-----------------------
+Stores vectors and searches for similar meanings.
+
+Step 5: Relevant Text Retrieved
+-------------------------------
+Example:
+"How have you been?"
+
+The database finds this text because its meaning
+is similar to the original question.
+
+Step 6: LLM (Large Language Model)
+----------------------------------
+The LLM receives:
+1. Original question: "How are you?"
+2. Retrieved text: "How have you been?"
+It uses this information as context.
+
+Step 7: Final Answer
+--------------------
+"I'm doing well, thank you! How about you?"
+
+
+IMPORTANT TERMS
+===============
+
+Embedding      : Process of converting text into numbers.
+Vector         : A list of numbers.
+Vector Database: Database that stores and searches vectors.
+LLM            : AI model that generates the final answer.
+
+
+IN SIMPLE WORDS
+===============
+Embedding converts text into numbers.
+A vector is the list of those numbers.
+A vector database finds similar information.
+The LLM uses the retrieved information to generate an answer.
+
+
+IMPORTANT NOTE
+==============
+
+Embeddings are mainly used for semantic search and RAG.
+
+If we directly send "How are you?" to an LLM,
+we do not need embeddings or a vector database.
+
+
+Without embeddings	                    With embeddings
+-------------------------------------------------------------------------
+Send question directly to LLM	        Convert question into vector
+LLM generates an answer	                Search for relevant documents first
+No vector database required	            Vector database often used
+Normal chatbot	                        Semantic search / RAG chatbot
+Remember this one thing:**
+Embeddings do not generate answers. They help your application find information that has a similar meaning.
+The LLM uses that information to generate an answer.
+
+==========================================================================================
+
+Embeddings using API client
+
+Post : https://api.openai.com/v1/embeddings
+Authentication : Bearer <API_KEY>
+Request Body :
+{
+  "model": "text-embedding-3-large",
+  "input": "Your text here"
+}
+
+Example of the body: OpenAI returns a vector containing 1,536 numbers by default. Set the dimensions parameter to a lower number if you want a smaller vector.
+Dimensions	Meaning
+2            Vector contains 2 numbers
+3	         Vector contains 3 numbers
+128	         Vector contains 128 numbers
+384	         Vector contains 384 numbers
+768	         Vector contains 768 numbers
+1,536	     Vector contains 1,536 numbers
+3,072	     Vector contains 3,072 numbers
+{
+  "model": "text-embedding-3-small",
+  "input": "How are you?"
+  "dimensions": 2
+}
+
+Example Response :
+{
+    "object": "list",
+    "data": [
+        {
+            "object": "embedding",
+            "embedding": [
+                0.720703125,
+                -0.69384765625
+            ],
+            "index": 0
+        }
+    ],
+    "model": "text-embedding-3-small",
+    "usage": {
+        "prompt_tokens": 4,
+        "total_tokens": 4
+    }
+}

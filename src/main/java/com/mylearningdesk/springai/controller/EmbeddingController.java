@@ -1,0 +1,27 @@
+package com.mylearningdesk.springai.controller;
+
+import com.mylearningdesk.springai.service.EmbeddingService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("api/embeddings")
+public class EmbeddingController {
+
+    @Autowired
+    private EmbeddingService embeddingService;
+
+    // req url :http://localhost:8080/api/embeddings/getEmbeddings/How are you?
+    @PostMapping("/getEmbeddings/{input}")
+    public ResponseEntity<float[]> getEmbeddings(@PathVariable String input) {
+        return new ResponseEntity<>(embeddingService.getEmbeddings(input), HttpStatus.OK);
+    }
+
+    // req url :http://localhost:8080/api/embeddings/getEmbeddingsWithParams?input=How are you?, I love Java programming, What is Spring Boot?&model=text-embedding-3-small&dimensions=2
+    @PostMapping("/getEmbeddingsWithParams")
+    public ResponseEntity<float[]> getEmbeddingsWithParams(@RequestParam String input, @RequestParam String model, @RequestParam Integer dimensions) {
+        return new ResponseEntity<>(embeddingService.getEmbeddings(input, model, dimensions), HttpStatus.OK);
+    }
+}

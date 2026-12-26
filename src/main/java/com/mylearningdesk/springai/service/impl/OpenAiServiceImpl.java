@@ -56,11 +56,15 @@ public class OpenAiServiceImpl implements OpenAIService {
     //    }
 
 
+    // ------------------------------------------------------------------------------
+    //  use chatModel
     @Override
     public String getResponseFromOpenAI(String prompt) {
         return openAiChatModel.call(prompt);
     }
 
+    // ------------------------------------------------------------------------------
+    //  use chatClient
     @Override
     public String getResponseFromChatClient(String prompt) {
         return chatClient.prompt(prompt)
@@ -126,6 +130,8 @@ public class OpenAiServiceImpl implements OpenAIService {
     }
 
 
+    //------------------------------------------------------------------------------
+    // Use PromptTemplate to create a prompt with parameters
     // Prompt Template Usage example: Recommend users based on the users need.
     @Override
     public String getRecommendation(String type, String year, String language) {
