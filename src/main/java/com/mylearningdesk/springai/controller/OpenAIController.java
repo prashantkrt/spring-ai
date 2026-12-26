@@ -42,7 +42,7 @@ public class OpenAIController {
     @GetMapping("/response/chat-client/metadata/{prompt}")
     public ResponseEntity<String> getResponseWithMetadata(@PathVariable(name = "prompt", required = true) String prompt) {
         if (prompt == null || prompt.isBlank()) {
-            return ResponseEntity.badRequest().build();
+            return ResponseEntity.badRequest().body("Prompt cannot be empty");
         }
         String response = openAIService.getResponseWithMetadata(prompt);
         if (response == null || response.isBlank()) {
@@ -50,5 +50,4 @@ public class OpenAIController {
         }
         return ResponseEntity.ok(response);
     }
-
 }

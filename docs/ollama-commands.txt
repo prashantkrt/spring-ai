@@ -1,0 +1,134 @@
+=================================================
+Ollama is a tool that lets us download and run AI models (LLMs) locally on our computer.
+
+In simple words, Ollama allows us to use AI models without depending on cloud services like ChatGPT or Gemini.
+
+ollama pull MODEL
+ollama run MODEL
+ollama list
+ollama ps
+ollama stop MODEL
+
+Your Mac/Widnows/Linux
+   |
+   v
+Ollama
+   |
+   v
+AI Model (Llama / Mistral / Gemma) locally
+   |
+   v
+AI Response
+
+
+Ollama Commands:
+ollama --version	   Check Ollama version
+ollama serve	       Start Ollama server
+ollama list	           List downloaded models
+ollama ps	           Show running models
+ollama help	           Show available commands
+ollama stop MODEL	   Stop a running model
+ollama rm MODEL	       Delete a downloaded model
+ollama show MODEL	   Show model information
+
+# To exit an interactive model chat:
+Ctrl + C
+================================================================
+Download Models
+# Meta
+ollama pull llama3.1:8b
+
+# Google
+ollama pull gemma3:4b
+
+# Mistral AI
+ollama pull mistral
+
+# Microsoft
+ollama pull phi4
+
+# IBM
+ollama pull granite3.3:8b
+
+# Meta
+ollama pull llama3.2:3b
+
+Run:
+ollama run llama3.1:8b
+ollama run gemma3:4b
+ollama run mistral
+ollama run phi4
+ollama run granite3.3:8b
+ollama run llama3.2:3b
+
+Stop:
+ollama stop llama3.1:8b
+ollama stop gemma3:4b
+ollama stop mistral
+ollama stop phi4
+ollama stop granite3.3:8b
+ollama stop llama3.2:3b
+
+Delete:
+ollama rm llama3.1:8b
+ollama rm gemma3:4b
+ollama rm mistral
+ollama rm phi4
+ollama rm granite3.3:8b
+ollama rm llama3.2:3b
+
+==============================
+# Pull a model
+ollama pull llama3.1:8b
+
+# Show model details
+ollama show llama3.1:8b
+
+# Copy a model
+ollama cp llama3.1:8b my-llama
+
+# List models
+ollama list
+
+# List running models
+ollama ps
+
+
+==============================
+Chat with a model using API
+----------------------------
+
+# Check server version
+curl http://localhost:11434/api/version
+
+# List local models through API
+curl http://localhost:11434/api/tags
+
+# Check running models
+curl http://localhost:11434/api/ps
+
+curl http://localhost:11434/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "llama3.1:8b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Explain Spring Boot microservices."
+      }
+    ],
+    "stream": false
+  }'
+
+
+Note: - the model is not downloaded → Ollama downloads it.
+      - If already downloaded → Ollama starts it immediately.
+ollama run llama3.1:8b
+ollama run gemma3:4b
+ollama run mistral
+ollama run phi4
+ollama run granite3.3:8b
+
+
+
+

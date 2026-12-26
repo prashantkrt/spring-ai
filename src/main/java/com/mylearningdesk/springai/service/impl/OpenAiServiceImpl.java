@@ -12,6 +12,7 @@ import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.model.Generation;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -24,15 +25,17 @@ public class OpenAiServiceImpl implements OpenAIService {
     @Autowired
     private OpenAiChatModel openAiChatModel;
 
-    private ChatClient chatClient;
+    private final ChatClient chatClient;
 
-    ChatMemory chatMemory = MessageWindowChatMemory.builder()
-            .maxMessages(50) // max number of messages to store in memory
-            .build();
-    public OpenAiServiceImpl(ChatClient.Builder chatClientBuilder) {
-        chatClient = chatClientBuilder
-                .defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory)
-                .build()).build();
+    public OpenAiServiceImpl(@Qualifier("openAiChatModel") OpenAiChatModel openAiChatModel) {
+        ChatMemory chatMemory = MessageWindowChatMemory.builder()
+                .maxMessages(50)
+                .build();
+
+        this.chatClient = ChatClient.create(openAiChatModel)
+                .mutate()
+                .defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory).build())
+                .build();
     }
 
     //- Flow:
