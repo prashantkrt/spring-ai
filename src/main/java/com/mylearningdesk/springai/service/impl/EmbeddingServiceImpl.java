@@ -47,4 +47,9 @@ public class EmbeddingServiceImpl implements EmbeddingService {
         EmbeddingResponse response = embeddingModel.call(request);
         return response.getResult().getOutput();
     }
+
+    @Override
+    public double calculateSimilarity(float[] embedding1, float[] embedding2) {
+        return 0;
+    }
 }

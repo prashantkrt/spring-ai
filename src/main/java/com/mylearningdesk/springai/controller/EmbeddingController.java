@@ -24,4 +24,13 @@ public class EmbeddingController {
     public ResponseEntity<float[]> getEmbeddingsWithParams(@RequestParam String input, @RequestParam String model, @RequestParam Integer dimensions) {
         return new ResponseEntity<>(embeddingService.getEmbeddings(input, model, dimensions), HttpStatus.OK);
     }
+
+    // for similarity check
+    @PostMapping("/similarityCheck")
+    public ResponseEntity<Double> similarityCheck(@RequestParam String input1, @RequestParam String input2) {
+        float[] embedding1 = embeddingService.getEmbeddings(input1);
+        float[] embedding2 = embeddingService.getEmbeddings(input2);
+        double similarity = embeddingService.calculateSimilarity(embedding1, embedding2);
+        return new ResponseEntity<>(similarity, HttpStatus.OK);
+    }
 }

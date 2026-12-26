@@ -1,0 +1,46 @@
+Cosine Similarity – Simple Notes
+What is Cosine Similarity?
+Cosine similarity is a method used to measure how similar two vectors are by checking the angle between them.
+
+What does the cosine value mean?
+- At 0°, both vectors point in exactly the same direction. Cosine = 1.
+- At 90°, one vector points horizontally and the other vertically. They form a right angle. Cosine = 0.
+- At 180°, they point in exactly opposite directions. Cosine = -1.
+
+- → and → : same direction (1)
+- → and ↑ : perpendicular (0)
+- → and ← : opposite direction (-1)
+
+- cos 0° = 1
+- cos 30° = √3/2
+- cos 60° = 1/2
+- cos 90° = 0
+- cos 180° = -1
+
+Angle (θ)	cos(θ)  	Meaning
+0°             1	    Same direction
+30°	           0.866	Very similar
+45°	           0.707	Quite similar
+60°	           0.5	    Less similar
+90°	           0	    Perpendicular
+120°	      -0.5	    Opposite alignment
+180°	      -1	    Completely opposite
+
+Angle vs Cosine Similarity
+Angle	Cosine Value	Meaning
+0°	    1.000	Same direction
+30°	    0.866	Very similar
+45°	    0.707	Quite similar
+60°	    0.500	Less similar
+90°	    0.000	Perpendicular
+120°	-0.500	Opposite direction
+180°	-1.000	Completely opposite
+
+
+Remember:
+- Smaller angle = Higher cosine similarity.
+- Larger angle = Lower cosine similarity.
+- Value closer to 1 = More similar direction.
+- Value closer to 0 = Less directional alignment.
+- Negative value = Opposite direction.
+In RAG, cosine similarity helps identify which document embeddings are most similar to the user's question embedding.
