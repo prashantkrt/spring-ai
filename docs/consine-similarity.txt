@@ -12,8 +12,9 @@ What does the cosine value mean?
 - → and ← : opposite direction (-1)
 
 - cos 0° = 1
-- cos 30° = √3/2
-- cos 60° = 1/2
+- cos 30° = √3/2 ≈ 0.866
+- cos 45° = √2/2 ≈ 0.707
+- cos 60° = 1/2 = 0.5
 - cos 90° = 0
 - cos 180° = -1
 
@@ -28,13 +29,13 @@ Angle (θ)	cos(θ)  	Meaning
 
 Angle vs Cosine Similarity
 Angle	Cosine Value	Meaning
-0°	    1.000	Same direction
-30°	    0.866	Very similar
-45°	    0.707	Quite similar
-60°	    0.500	Less similar
-90°	    0.000	Perpendicular
-120°	-0.500	Opposite direction
-180°	-1.000	Completely opposite
+0°	    1.000	        Same direction
+30°	    0.866	        Very similar
+45°	    0.707	        Quite similar
+60°	    0.500	        Less similar
+90°	    0.000	        Perpendicular
+120°	-0.500	        Opposite direction
+180°	-1.000	        Completely opposite
 
 
 Remember:

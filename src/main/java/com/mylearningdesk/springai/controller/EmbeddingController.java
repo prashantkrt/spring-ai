@@ -25,7 +25,8 @@ public class EmbeddingController {
         return new ResponseEntity<>(embeddingService.getEmbeddings(input, model, dimensions), HttpStatus.OK);
     }
 
-    // for similarity check
+    // For similarity check
+    // URL: http://localhost:8080/api/embeddings/similarityCheck?input1=How are you?&input2=I love Java programming
     @PostMapping("/similarityCheck")
     public ResponseEntity<Double> similarityCheck(@RequestParam String input1, @RequestParam String input2) {
         float[] embedding1 = embeddingService.getEmbeddings(input1);
