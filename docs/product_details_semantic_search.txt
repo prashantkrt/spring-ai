@@ -1,0 +1,230 @@
+SAMPLE PRODUCT CATALOGUE
+Purpose: Practice semantic search and vector similarity with product descriptions.
+All products and prices below are fictional sample data for learning.
+
+Product ID: P001
+Title: "Wireless Bluetooth Headphones"
+Description: Over-ear headphones for music, online meetings, and hands-free calls without a cable.
+Price: $49.99
+Category: Electronics
+Features: Bluetooth 5.3, noise isolation, microphone, 30-hour battery, foldable design
+
+Product ID: P002
+Title: "Portable Bluetooth Speaker"
+Description: A compact speaker for playing music outdoors, during picnics, or in another room.
+Price: $34.50
+Category: Electronics
+Features: Bluetooth, waterproof body, 12-hour battery, USB-C charging
+
+Product ID: P003
+Title: "USB-C Fast Charger"
+Description: A wall adapter for quickly charging compatible phones, tablets, and other USB-C devices.
+Price: $18.99
+Category: Electronics Accessories
+Features: 30W output, USB-C port, overheating protection, compact size
+
+Product ID: P004
+Title: "Wireless Charging Pad"
+Description: A charging surface for powering a compatible phone without plugging a cable into the phone.
+Price: $20.00
+Category: Electronics Accessories
+Features: Qi charging, LED indicator, non-slip surface, compact design
+
+Product ID: P005
+Title: "Mechanical Gaming Keyboard"
+Description: A responsive keyboard for gaming, programming, and long typing sessions.
+Price: $69.00
+Category: Computers & Accessories
+Features: Mechanical switches, RGB lighting, USB connection, durable keycaps
+
+Product ID: P006
+Title: "Ergonomic Wireless Mouse"
+Description: A comfortable mouse for office work and browsing, designed for extended computer use.
+Price: $24.99
+Category: Computers & Accessories
+Features: Wireless receiver, adjustable DPI, ergonomic shape, long battery life
+
+Product ID: P007
+Title: "Full HD Webcam"
+Description: A camera for video calls, remote classes, interviews, and online meetings.
+Price: $39.95
+Category: Computers & Accessories
+Features: 1080p video, built-in microphone, privacy cover, plug and play
+
+Product ID: P008
+Title: "Adjustable Laptop Stand"
+Description: A raised platform that lifts a laptop screen closer to eye level while working.
+Price: $27.50
+Category: Office Accessories
+Features: Adjustable height, aluminium frame, ventilation, foldable
+
+Product ID: P009
+Title: "External SSD 1TB"
+Description: Portable storage for backing up files and transferring large projects, photos, and videos.
+Price: $89.00
+Category: Storage Devices
+Features: 1TB capacity, USB-C, fast transfer, shock-resistant case
+
+Product ID: P010
+Title: "Wi-Fi Range Extender"
+Description: A device that improves wireless internet coverage where the router signal is weak.
+Price: $32.00
+Category: Networking
+Features: Dual-band Wi-Fi, easy setup, signal indicator, Ethernet port
+
+Product ID: P011
+Title: "Smart LED Bulb"
+Description: A connected light bulb whose brightness and schedule can be controlled through an app.
+Price: $12.99
+Category: Smart Home
+Features: App control, dimmable light, scheduling, energy efficient
+
+Product ID: P012
+Title: "Indoor Security Camera"
+Description: A home camera for remote room monitoring and motion alerts.
+Price: $45.00
+Category: Smart Home
+Features: 1080p video, night vision, motion detection, two-way audio
+
+Product ID: P013
+Title: "Digital Kitchen Scale"
+Description: A weighing scale for measuring ingredients accurately while cooking or baking.
+Price: $15.75
+Category: Kitchen
+Features: 5kg capacity, tare function, LCD display, gram and ounce units
+
+Product ID: P014
+Title: "Insulated Water Bottle"
+Description: A reusable bottle for carrying drinking water to work, the gym, or while travelling.
+Price: $19.50
+Category: Kitchen & Lifestyle
+Features: 750ml capacity, double-wall insulation, leak-resistant lid
+
+Product ID: P015
+Title: "Electric Coffee Grinder"
+Description: A compact appliance that grinds whole coffee beans at home.
+Price: $29.99
+Category: Kitchen Appliances
+Features: Stainless steel blades, one-touch operation, removable lid
+
+Product ID: P016
+Title: "Air Fryer 4L"
+Description: A kitchen appliance that cooks crispy snacks using circulating hot air and little added oil.
+Price: $79.00
+Category: Kitchen Appliances
+Features: 4-litre basket, adjustable temperature, timer, non-stick tray
+
+Product ID: P017
+Title: "Robot Vacuum Cleaner"
+Description: An automatic floor cleaner that moves around a room and collects dust.
+Price: $159.00
+Category: Home Appliances
+Features: Scheduled cleaning, obstacle sensors, automatic docking, dust bin
+
+Product ID: P018
+Title: "Cordless Handheld Vacuum"
+Description: A portable cleaner for crumbs and dust on sofas, car seats, and desks.
+Price: $54.00
+Category: Home Appliances
+Features: Rechargeable battery, washable filter, crevice nozzle, lightweight
+
+Product ID: P019
+Title: "LED Desk Lamp"
+Description: An adjustable light for reading, studying, coding, and working at night.
+Price: $22.00
+Category: Home & Office
+Features: Touch controls, adjustable brightness, flexible neck, USB power
+
+Product ID: P020
+Title: "Ergonomic Office Chair"
+Description: A supportive chair for people who spend long hours working at a desk.
+Price: $189.00
+Category: Furniture
+Features: Adjustable height, lumbar support, breathable mesh, rolling wheels
+
+Product ID: P021
+Title: "Non-Slip Yoga Mat"
+Description: A cushioned mat for yoga, stretching, and home fitness routines.
+Price: $25.00
+Category: Sports & Fitness
+Features: Non-slip surface, 6mm thickness, lightweight, carrying strap
+
+Product ID: P022
+Title: "Insulated Lunch Bag"
+Description: A portable food bag that helps keep packed meals and snacks at a stable temperature.
+Price: $17.00
+Category: Travel & Lifestyle
+Features: Insulated lining, zipper closure, adjustable handle, easy-clean interior
+
+Product ID: P023
+Title: "Travel Backpack 25L"
+Description: A daily-use bag for carrying a laptop, books, clothes, and personal items.
+Price: $42.00
+Category: Bags & Travel
+Features: 25-litre capacity, padded laptop compartment, water-resistant fabric
+
+Product ID: P024
+Title: "Digital Alarm Clock"
+Description: A bedside clock with a clear display and an alarm to help users wake up.
+Price: $16.00
+Category: Home & Lifestyle
+Features: LED display, dual alarms, adjustable brightness, USB power
+
+Product ID: P025
+Title: "Gardening Tool Set"
+Description: A set of tools for loosening soil, transplanting seedlings, and cultivating plants.
+Price: $26.00
+Category: Garden & Outdoor
+Features: Stainless steel heads, ergonomic handles, trowel, transplant tool, cultivator
+
+Product ID: P026
+Title: "Indoor Plant Watering Can"
+Description: A small watering can for houseplants, balcony plants, and garden pots.
+Price: $14.00
+Category: Garden & Outdoor
+Features: 1.5-litre capacity, narrow spout, lightweight, easy-grip handle
+
+Product ID: P027
+Title: "Pet Grooming Brush"
+Description: A brush for removing loose hair and keeping a dog's or cat's coat tidy.
+Price: $11.50
+Category: Pet Supplies
+Features: Soft bristles, comfortable grip, easy-clean design
+
+Product ID: P028
+Title: "Dog Walking Harness"
+Description: An adjustable harness for walking a dog safely with a leash.
+Price: $21.00
+Category: Pet Supplies
+Features: Adjustable straps, reflective strips, padded chest, leash ring
+
+Product ID: P029
+Title: "Cotton Kitchen Towels Set"
+Description: Absorbent cloths for drying dishes, wiping counters, and cleaning spills.
+Price: $14.00
+Category: Home & Kitchen
+Features: Six-piece set, cotton fabric, machine washable, reusable
+
+Product ID: P030
+Title: "Basic First Aid Kit"
+Description: A compact collection of supplies for minor cuts, scrapes, and household emergencies.
+Price: $18.00
+Category: Health & Safety
+Features: Adhesive bandages, gauze pads, medical tape, storage case
+
+SAMPLE SEMANTIC SEARCH QUERIES
+1. "I need something to listen to music without wires."
+2. "A device to improve weak internet in my bedroom."
+3. "Something comfortable for sitting while working all day."
+4. "A machine that cleans the floor automatically."
+5. "A light for reading or coding at night."
+6. "A way to store and transfer large files."
+7. "Something to water my indoor plants."
+8. "A bag to carry lunch to the office."
+9. "A product to keep my dog secure while walking."
+10. "A kitchen device to cook crispy food with less oil."
+
+LEARNING TIP
+For each product, combine its Title, Description, Category, and Features into one text string.
+Generate an embedding for each product string and store the vector with the product ID and original fields.
+At search time, generate an embedding for the user's query, compare it with stored product vectors using cosine similarity, and return the highest-scoring products.
