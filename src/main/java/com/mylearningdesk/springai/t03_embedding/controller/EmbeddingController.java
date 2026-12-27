@@ -1,6 +1,6 @@
-package com.mylearningdesk.springai.controller;
+package com.mylearningdesk.springai.t03_embedding.controller;
 
-import com.mylearningdesk.springai.service.EmbeddingService;
+import com.mylearningdesk.springai.t03_embedding.service.EmbeddingService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

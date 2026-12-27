@@ -1,4 +1,4 @@
-package com.mylearningdesk.springai.service;
+package com.mylearningdesk.springai.t03_embedding.service;
 
 public interface EmbeddingService {
     public float[] getEmbeddings(String input);

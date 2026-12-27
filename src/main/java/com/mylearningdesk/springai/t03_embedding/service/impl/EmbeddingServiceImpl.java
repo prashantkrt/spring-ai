@@ -1,6 +1,6 @@
-package com.mylearningdesk.springai.service.impl;
+package com.mylearningdesk.springai.t03_embedding.service.impl;
 
-import com.mylearningdesk.springai.service.EmbeddingService;
+import com.mylearningdesk.springai.t03_embedding.service.EmbeddingService;
 import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.embedding.EmbeddingRequest;
 import org.springframework.ai.embedding.EmbeddingResponse;

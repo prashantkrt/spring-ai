@@ -1,6 +1,6 @@
-package com.mylearningdesk.springai.service.impl;
+package com.mylearningdesk.springai.t02_ollama.service.impl;
 
-import com.mylearningdesk.springai.service.OllamaService;
+import com.mylearningdesk.springai.t02_ollama.service.OllamaService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;

@@ -1,6 +1,6 @@
-package com.mylearningdesk.springai.controller;
+package com.mylearningdesk.springai.t02_ollama.controller;
 
-import com.mylearningdesk.springai.service.OllamaService;
+import com.mylearningdesk.springai.t02_ollama.service.OllamaService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
