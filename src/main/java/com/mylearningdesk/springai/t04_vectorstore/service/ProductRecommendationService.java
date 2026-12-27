@@ -6,4 +6,5 @@ import java.util.List;
 
 public interface ProductRecommendationService {
     List<Document> recommendProducts(String query);
+    List<Document> recommendProducts(String query, int topK);
 }

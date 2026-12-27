@@ -2,6 +2,7 @@ package com.mylearningdesk.springai.t04_vectorstore.service.impl;
 
 import com.mylearningdesk.springai.t04_vectorstore.service.ProductRecommendationService;
 import org.springframework.ai.document.Document;
+import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -19,5 +20,14 @@ public class ProductRecommendationServiceImpl implements ProductRecommendationSe
     @Override
     public List<Document> recommendProducts(String query) {
        return vectorStore.similaritySearch(query);
+    }
+
+    // how many recommendations we want to return, we can add a parameter for that
+    // simply call the similaritySearch method with the query and the topK parameter
+    @Override
+    public List<Document> recommendProducts(String query, int topK) {
+        return vectorStore.similaritySearch(
+                SearchRequest.builder().query(query).topK(topK).build()
+        );
     }
 }
