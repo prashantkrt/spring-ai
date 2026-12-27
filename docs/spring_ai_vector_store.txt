@@ -1,0 +1,793 @@
+SPRING AI – VECTOR STORE, EMBEDDINGS AND SEMANTIC PRODUCT SEARCH
+CLEAR LEARNING NOTES
+====================================================================
+products.txt
+     |
+     v
+Read complete file
+     |
+     v
+Split at Product ID:
+     |
+     +---- P001 section
+     +---- P002 section
+     +---- P003 section
+     +---- P004 section
+     |
+     v
+Extract fields from each section
+     |
+     v
+Create Product objects
+     |
+     v
+Create Spring AI Documents
+     |
+     v
+Generate embeddings and add to VectorStore
+
+=====================================
+Raw Product Catalogue
+        |
+        v
+Identify individual products
+        |
+        v
+P001       P002       P003
+  |          |          |
+  v          v          v
+Document 1  Document 2  Document 3
+  |          |          |
+  v          v          v
+Embedding   Embedding   Embedding
+        |
+        v
+    Vector Store
+==========================================
+ONE PRODUCT -> ONE TEXT STRING -> ONE DOCUMENT -> ONE EMBEDDING VECTOR
+
+For the recommended product-level design, do this separately for every
+product. Do NOT combine the entire catalogue into one giant string and
+create only one embedding for all products.
+
+The sample catalogue contains products such as P001, P002, P003, etc.
+The examples below use P001.
+
+----------------------------------------------------------------------
+1. START WITH THE RAW PRODUCT RECORD
+----------------------------------------------------------------------
+
+The catalogue contains structured fields:
+
+Product ID: P001
+Title: "Wireless Bluetooth Headphones"
+Description: Over-ear headphones for music, online meetings, and hands-free calls without a cable.
+Price: $49.99
+Category: Electronics
+Features: Bluetooth 5.3, noise isolation, microphone, 30-hour battery, foldable design
+
+At this point, these are just normal text fields in a text file.
+No embedding has been generated yet.
+
+----------------------------------------------------------------------
+2. HOW DO WE MAKE ONE STRING FROM ONE PRODUCT?
+----------------------------------------------------------------------
+
+Take the fields belonging to P001 and combine the useful information
+into ONE text value.
+
+Example of the final productText string:
+
+"Wireless Bluetooth Headphones. Over-ear headphones for music, online
+meetings, and hands-free calls without a cable. Category: Electronics.
+Features: Bluetooth 5.3, noise isolation, microphone, 30-hour battery,
+foldable design."
+
+This entire sentence/paragraph is ONE STRING.
+
+It is not one string per word.
+It is not one string for the complete catalogue.
+It is one combined string for this one product.
+
+The title, description, category and features are included because they
+describe what the product is and what it can do.
+
+What about Product ID and Price?
+- Product ID is useful for identifying the product later.
+- Price is useful to return or filter the product later.
+- These can be stored as Document metadata.
+- Price can also be included in the text if price is important to the
+  semantic search itself. Usually, exact price filtering is better
+  handled as metadata/filtering rather than relying on semantic meaning.
+
+For this learning example, productId, category and price are stored as
+metadata, while title, description, category and features form the text.
+
+----------------------------------------------------------------------
+3. HOW DOES THE STRING BECOME A SPRING AI DOCUMENT?
+----------------------------------------------------------------------
+
+Spring AI uses a Document object to hold:
+- The main text.
+- Optional metadata (extra details about that text).
+
+A Document can be created WITH metadata or WITHOUT metadata.
+
+A) CREATE A DOCUMENT WITHOUT METADATA
+
+String productText =
+        "Wireless Bluetooth Headphones. " +
+        "Over-ear headphones for music, online meetings, " +
+        "and hands-free calls without a cable. " +
+        "Category: Electronics. " +
+        "Features: Bluetooth 5.3, noise isolation, microphone, " +
+        "30-hour battery, foldable design.";
+
+Document productDocument = new Document(productText);
+
+Here:
+- productText is the complete text for P001.
+- The Document contains the text only.
+- There is no extra metadata map.
+
+B) CREATE A DOCUMENT WITH METADATA
+
+Document productDocument = new Document(
+        productText,
+        Map.of(
+                "productId", "P001",
+                "category", "Electronics",
+                "price", 49.99
+        )
+);
+
+Here, the first argument is still the same productText.
+The second argument is a Map containing extra information.
+
+WHAT DOES Map.of(...) MEAN?
+
+Map.of(...) creates a Java Map containing key-value pairs.
+
+For example:
+
+Map.of(
+        "productId", "P001",
+        "category", "Electronics",
+        "price", 49.99
+)
+
+Means:
+
+Key             Value
+productId       P001
+category        Electronics
+price           49.99
+
+- "productId" is the key; "P001" is its value.
+- "category" is the key; "Electronics" is its value.
+- "price" is the key; 49.99 is its value.
+
+The key tells us what the value represents.
+
+WHAT IS METADATA?
+
+Metadata means extra information stored alongside the main text.
+
+For this product:
+- productId tells us which catalogue product this Document represents.
+- category tells us the product category.
+- price tells us the product price.
+
+Metadata is useful when a search finds a matching Document. The
+application can read productId and other metadata to identify or
+display the original product.
+
+DOES METADATA ALSO GET EMBEDDED?
+
+Normally, Spring AI's VectorStore creates the embedding from the
+Document's main text, not from its metadata map. Metadata is stored
+alongside the Document and vector so it can be used for filtering or
+retrieving product details.
+
+If you want a detail to influence semantic matching, include that
+detail in productText as well. For example, keep "Category: Electronics"
+in productText if category words should contribute to semantic
+similarity. You can also keep category in metadata for filtering.
+
+WHICH VERSION SHOULD WE USE?
+
+Both are valid:
+- Without metadata: fine for a simple demonstration.
+- With metadata: more useful for a product catalogue because the
+  application needs the product ID, category and price after a match.
+
+For this catalogue, the WITH METADATA version is recommended.
+
+A Document is NOT an embedding. It is a container holding text and
+optional metadata. The embedding model converts the Document's main
+text into numbers.
+
+----------------------------------------------------------------------
+4. WHAT EXACTLY IS EMBEDDED?
+----------------------------------------------------------------------
+
+The embedding model receives the complete productText string shown
+above.
+
+It processes that text and returns a numerical vector.
+
+Conceptually:
+
+INPUT TEXT:
+"Wireless Bluetooth Headphones. Over-ear headphones for music, online
+meetings, and hands-free calls without a cable. Category: Electronics.
+Features: Bluetooth 5.3, noise isolation, microphone, 30-hour battery,
+foldable design."
+
+                 |
+                 v
+
+           EMBEDDING MODEL
+                 |
+                 v
+
+OUTPUT VECTOR (illustrative only):
+[0.023, -0.145, 0.782, 0.091, 0.342, -0.621, ...]
+
+The numbers above are only an example. They are NOT real values
+generated for this product.
+
+The model generates the vector. We do not manually assign a number to
+each word.
+
+The vector represents the meaning of the complete input text across
+many numerical dimensions. Individual dimensions usually do not have
+simple human-readable meanings.
+
+IMPORTANT:
+The embedding model embeds the productText as a whole input. It does
+not mean that Spring AI creates one separate product embedding for each
+word.
+
+----------------------------------------------------------------------
+5. WHAT ARE TOKENS AND TOKENIZATION? (SIMPLE EXPLANATION)
+----------------------------------------------------------------------
+
+First, what is a TOKEN?
+
+A token is a small piece of text that a language/embedding model can
+process.
+
+A token might be:
+- A whole word, such as "music".
+- Part of a word.
+- A punctuation mark, such as a comma or full stop.
+- Another text unit chosen by the model's tokenizer.
+
+A token is NOT always the same as one word.
+One word can become more than one token. The exact result depends on
+the tokenizer used by the model.
+
+WHAT IS A TOKENIZER?
+
+A tokenizer is the component associated with a model that decides how
+input text is divided into tokens.
+
+Different models can use different tokenizers. So there is no single
+universal rule saying that every word always equals one token.
+
+WHAT DOES TOKENIZATION DO? (VERY SIMPLE)
+
+Imagine the embedding model receives this product text:
+
+"Wireless Bluetooth Headphones for music and online meetings."
+
+Before the model processes the text, its tokenizer divides the text
+into token pieces.
+
+A simplified illustration could look like this:
+
+Original text:
+Wireless Bluetooth Headphones for music and online meetings.
+
+Illustrative token pieces:
+["Wireless", " Bluetooth", " Headphones", " for",
+ " music", " and", " online", " meetings", "."]
+
+This is ONLY an easy illustration. The real token pieces and their
+boundaries depend on the specific model's tokenizer. Do not assume
+this exact list is the actual output.
+
+WHO UNDERSTANDS THESE TOKENS?
+
+The embedding model is designed to work with tokens produced by its
+own compatible tokenizer.
+
+The tokenizer prepares the text in the format the model expects.
+The embedding model then processes that tokenized input and produces
+a numerical vector.
+
+THE SIMPLE DIFFERENCE:
+
+TOKENIZATION:
+Takes the text and divides it into model-readable pieces called tokens.
+
+EMBEDDING:
+Takes the tokenized input, processes it with the embedding model, and
+produces a numerical vector representing the input text.
+
+PRODUCT EXAMPLE – THE COMPLETE PROCESS:
+
+Product text:
+"Wireless Bluetooth Headphones for music and online meetings."
+
+        |
+        v
+
+TOKENIZER:
+Divides the text into token pieces.
+
+        |
+        v
+
+EMBEDDING MODEL:
+Processes those tokens.
+
+        |
+        v
+
+EMBEDDING VECTOR:
+[0.023, -0.145, 0.782, 0.091, ...]
+
+The vector numbers above are illustrative only.
+
+IMPORTANT FOR YOUR PRODUCT CATALOGUE:
+
+You do not need to manually split every product sentence into tokens.
+You do not need to create token arrays yourself.
+You do not need to manually convert words into numbers.
+
+When you call the Spring AI VectorStore with Documents, Spring AI
+uses the configured EmbeddingModel. The model's tokenizer and
+embedding process are handled as part of that model integration.
+
+ARE TOKENS, TEXT AND DOCUMENT THE SAME?
+
+No. They are three different things:
+
+TEXT:
+The normal readable product information, such as the P001 product
+description string.
+
+TOKENS:
+Pieces created from that text by the model's tokenizer so the model
+can process it.
+
+DOCUMENT:
+A Spring AI object that holds the original readable text and optional
+metadata. It is not a token and it is not an embedding.
+
+For this catalogue:
+- The productText string is the readable text.
+- The Document holds that string and optional metadata.
+- The tokenizer divides the text into tokens during model processing.
+- The embedding model generates the numerical vector.
+
+DO WE NEED TokenTextSplitter FOR TOKENIZATION?
+
+No. These are different operations.
+
+A tokenizer divides text into model tokens as part of model processing.
+
+TokenTextSplitter is a Spring AI utility that splits a larger text
+into smaller Document chunks based on token limits.
+
+For example:
+- Tokenization: "Wireless Bluetooth Headphones..." becomes token pieces.
+- TokenTextSplitter: a long catalogue or document may become several
+  smaller Document chunks.
+
+For short product records, you can create one Document per product
+without using TokenTextSplitter. The embedding model still performs
+its own tokenization when it generates the embedding.
+
+----------------------------------------------------------------------
+6. DOES TokenTextSplitter SPLIT THE CATALOGUE INTO PRODUCTS?
+----------------------------------------------------------------------
+
+No. TokenTextSplitter does not understand the business meaning of a
+product record or automatically know that P001 ends before P002 starts.
+
+TokenTextSplitter splits text according to token limits and its
+configuration.
+
+For example, if the complete catalogue is passed to it:
+
+FULL CATALOGUE:
+P001 information + P002 information + P003 information + ...
+
+It may produce:
+
+CHUNK 1: some text from the catalogue
+CHUNK 2: the next section of text
+CHUNK 3: another section of text
+
+A chunk boundary may occur in the middle of a product record. The exact
+boundaries depend on the splitter configuration and input.
+
+Therefore, for this product recommendation example, the clearer design
+is:
+
+- Identify each product record using its Product ID boundary.
+- Combine that product's fields into one text string.
+- Create one Document for that product.
+- Do not run the entire catalogue through TokenTextSplitter.
+
+Chunking is useful for large documents such as long articles, manuals
+and PDFs. It is not required just because a catalogue has many short
+product records.
+
+----------------------------------------------------------------------
+7. ONE PRODUCT DOCUMENT, ONE EMBEDDING
+----------------------------------------------------------------------
+
+For the recommended one-Document-per-product approach:
+
+P001 -> productText for P001 -> Document P001 -> Embedding Vector 1
+P002 -> productText for P002 -> Document P002 -> Embedding Vector 2
+P003 -> productText for P003 -> Document P003 -> Embedding Vector 3
+
+If the catalogue has 100 products and each product becomes one Document,
+the VectorStore normally stores 100 corresponding product embeddings.
+
+This is different from splitting the whole catalogue into, for example,
+20 chunks. In that design, the store would receive 20 chunk Documents
+and normally generate 20 embeddings.
+
+----------------------------------------------------------------------
+8. WHAT HAPPENS WHEN vectorStore.add(documents) IS CALLED?
+----------------------------------------------------------------------
+
+Example:
+
+vectorStore.add(List.of(productDocument));
+
+At a high level:
+
+1. The Document is passed to the VectorStore.
+2. The VectorStore uses its configured EmbeddingModel to generate an
+   embedding for the Document text, if an embedding needs to be created.
+3. The VectorStore stores the Document together with its embedding and
+   metadata.
+
+You do not need to manually create a float array for each product when
+using Spring AI's VectorStore abstraction.
+
+For a list of product Documents:
+
+vectorStore.add(productDocuments);
+
+Spring AI processes the Documents and stores their corresponding
+embeddings. The exact internal calls depend on the VectorStore
+implementation.
+
+----------------------------------------------------------------------
+9. WHAT DOES THE VECTOR STORE KEEP?
+----------------------------------------------------------------------
+
+Conceptually, one stored record contains:
+
+Document ID: DOC001
+Product ID: P001
+Text: Wireless Bluetooth Headphones ...
+Metadata:
+    category = Electronics
+    price = 49.99
+Embedding:
+    [0.023, -0.145, 0.782, 0.091, ...]
+
+The numbers are illustrative only.
+
+The VectorStore keeps the Document information and its embedding so it
+can search for similar content later.
+
+SimpleVectorStore stores data in memory. It is useful for learning and
+testing, but data is not persistent by default when the application
+stops, unless supported save/load functionality is used.
+
+----------------------------------------------------------------------
+10. COMPLETE PRODUCT INGESTION FLOW
+----------------------------------------------------------------------
+
+RAW PRODUCT CATALOGUE
+        |
+        v
+IDENTIFY ONE PRODUCT RECORD
+        |
+        v
+READ ITS FIELDS
+(Product ID, Title, Description, Price, Category, Features)
+        |
+        v
+COMBINE RELEVANT FIELDS INTO ONE STRING
+(productText for P001)
+        |
+        v
+CREATE ONE SPRING AI DOCUMENT
+(text = productText, metadata = productId/category/price)
+        |
+        v
+CONFIGURED EMBEDDING MODEL
+(processes the complete productText)
+        |
+        v
+GENERATE ONE NUMERICAL EMBEDDING VECTOR
+(for this product Document)
+        |
+        v
+VECTOR STORE
+(stores Document + vector + metadata)
+
+Repeat these steps for P002, P003 and every other product.
+
+----------------------------------------------------------------------
+11. USER SEARCH FLOW – HOW A QUERY FINDS PRODUCTS
+----------------------------------------------------------------------
+
+Suppose a user enters:
+
+"I need something to listen to music without wires."
+
+This query is also normal text. It is not compared directly with the
+stored numerical vectors.
+
+The flow is:
+
+USER ENTERS SEARCH TEXT
+"I need something to listen to music without wires."
+        |
+        v
+APPLICATION RECEIVES THE QUERY
+        |
+        v
+SAME COMPATIBLE EMBEDDING MODEL
+        |
+        v
+GENERATE QUERY EMBEDDING VECTOR
+        |
+        v
+VECTOR STORE COMPARES QUERY VECTOR
+WITH THE STORED PRODUCT VECTORS
+        |
+        v
+SIMILARITY RANKING
+(e.g. cosine similarity)
+        |
+        v
+RETURN THE BEST-MATCHING DOCUMENTS
+        |
+        v
+USE METADATA / PRODUCT ID TO GET PRODUCT DETAILS
+        |
+        v
+RETURN PRODUCT RECOMMENDATIONS
+
+The query gets its own vector. The VectorStore compares that query
+vector with the vectors already stored for the products.
+
+Use the same embedding model, or compatible models in the same vector
+space, for product Documents and user queries. Their vector dimensions
+and representations must be compatible for meaningful comparison.
+
+----------------------------------------------------------------------
+12. WHAT IS COSINE SIMILARITY?
+----------------------------------------------------------------------
+
+Cosine similarity compares the direction (angle) of two vectors.
+
+It is commonly used to estimate how semantically similar two embedding
+vectors are.
+
+A score closer to 1 generally means the vectors point in more similar
+directions. A score around 0 generally means little directional
+similarity. A negative score indicates opposite directions.
+
+Illustrative results only:
+
+Query: "I need something to listen to music without wires."
+
+P001 Wireless Bluetooth Headphones -> 0.94
+P002 Portable Bluetooth Speaker    -> 0.91
+P003 USB-C Fast Charger            -> 0.18
+
+These are made-up example scores, not actual model output or guaranteed
+probabilities.
+
+P001 and P002 can match because both relate to listening to music
+wirelessly, even though the query does not use their exact product
+titles.
+
+----------------------------------------------------------------------
+13. WHAT DOES TextReader DO?
+----------------------------------------------------------------------
+
+TextReader reads text from a resource.
+
+For a file packaged inside the application, place it under:
+
+src/main/resources/data/product_details_semantic_search_100.txt
+
+Then load it using a classpath resource:
+
+TextReader reader = new TextReader(
+        new ClassPathResource(
+                "data/product_details_semantic_search_100.txt"
+        )
+);
+
+reader.get() returns the loaded content as a list of Document objects.
+
+Important: ClassPathResource expects a classpath resource. Do not give
+it an absolute Mac file-system path. Put the file under
+src/main/resources and reference it relative to that folder.
+
+TextReader reads the file. It does not automatically understand that
+each Product ID represents a separate product Document.
+
+----------------------------------------------------------------------
+14. UNDERSTANDING THE INITIALIZER APPROACH
+----------------------------------------------------------------------
+
+A chunk-based approach can look like this:
+
+@PostConstruct
+public void initializeData() {
+
+    TextReader reader = new TextReader(
+            new ClassPathResource(
+                    "data/product_details_semantic_search_100.txt"
+            )
+    );
+
+    TokenTextSplitter splitter = new TokenTextSplitter();
+
+    List<Document> documents = splitter.split(reader.get());
+
+    vectorStore.add(documents);
+}
+
+What these lines do:
+
+@PostConstruct
+Runs the method after the bean is constructed and its dependencies
+have been injected.
+
+TextReader
+Reads the catalogue file.
+
+reader.get()
+Gets the loaded content as Documents.
+
+TokenTextSplitter
+Splits text into smaller chunks based on token limits.
+
+splitter.split(...)
+Returns the resulting Document chunks.
+
+vectorStore.add(...)
+Passes the Documents to the VectorStore, which uses its configured
+embedding model to create/store embeddings as required.
+
+This approach is suitable for generic large text, but it does not
+guarantee one Document per product.
+
+For product-level recommendations, parse the catalogue into individual
+product records first, then create one Document per product.
+
+----------------------------------------------------------------------
+15. SIMPLIFIED ONE-PRODUCT CODE EXAMPLE
+----------------------------------------------------------------------
+
+This example shows the important concept for P001:
+
+String productText =
+        "Wireless Bluetooth Headphones. " +
+        "Over-ear headphones for music, online meetings, " +
+        "and hands-free calls without a cable. " +
+        "Category: Electronics. " +
+        "Features: Bluetooth 5.3, noise isolation, microphone, " +
+        "30-hour battery, foldable design.";
+
+Document productDocument = new Document(
+        productText,
+        Map.of(
+                "productId", "P001",
+                "category", "Electronics",
+                "price", 49.99
+        )
+);
+
+// VectorStore uses the configured EmbeddingModel to create/store
+// the embedding for this Document.
+vectorStore.add(List.of(productDocument));
+
+This code creates one Document for one product. When added to the
+VectorStore, its text is embedded and stored with the metadata.
+
+For the complete catalogue, repeat the same process for each product
+and pass the list of product Documents to the VectorStore.
+
+----------------------------------------------------------------------
+16. KEY DIFFERENCES TO REMEMBER
+----------------------------------------------------------------------
+
+RAW TEXT
+The original product fields read from the catalogue file.
+
+PRODUCT STRING
+One combined text value made from the useful fields of one product.
+
+Document
+A Spring AI object holding text and metadata.
+
+Tokenization
+Converts text into tokens understood by the model.
+
+TokenTextSplitter
+Splits text into chunks based on token limits. It does not detect
+product boundaries automatically.
+
+EmbeddingModel
+Converts input text into a numerical vector.
+
+Embedding / Vector
+The numerical representation generated by the embedding model.
+
+VectorStore
+Stores Documents and embeddings and supports similarity search.
+
+Metadata
+Extra information such as productId, category and price. It helps the
+application identify the product after search.
+
+Cosine similarity
+A method for comparing the direction of two vectors.
+
+----------------------------------------------------------------------
+17. FINAL TAKEAWAY
+----------------------------------------------------------------------
+
+For this product catalogue, think of the process like this:
+
+P001 PRODUCT FIELDS
+        |
+        v
+ONE STRING containing P001's title, description, category and features
+        |
+        v
+ONE Document (text + metadata)
+        |
+        v
+EmbeddingModel processes the Document text
+        |
+        v
+ONE embedding vector for P001
+        |
+        v
+VectorStore stores the Document, vector and metadata
+
+Then do the same for P002, P003 and every other product.
+
+At search time, the user's search sentence is also embedded. The
+VectorStore compares that query vector with the stored product vectors
+and returns the closest matches.
+
+MOST IMPORTANT:
+- One product's fields are combined into one text string.
+- That string is placed inside one Document.
+- The embedding model converts the Document text into a vector.
+- The VectorStore stores the vector with the Document and metadata.
+- The user's query is also converted into a vector before similarity
+  search.
+- TokenTextSplitter is optional chunking; it is not the embedding
+  process and does not automatically split by product.

@@ -1,4 +1,4 @@
-package com.mylearningdesk.springai.t04_vectorDB.controller;
+package com.mylearningdesk.springai.t04_vectorstore.controller;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class ProductRecommendationController {
 
     // Method to recommend similar products based on user input
-    @PostMapping("/recommendation")
+    @PostMapping("/get/recommendation")
     public ResponseEntity<String> recommendProducts(@RequestParam(name = "text", required = true) String text) {
 
         if (text == null || text.isBlank()) {
