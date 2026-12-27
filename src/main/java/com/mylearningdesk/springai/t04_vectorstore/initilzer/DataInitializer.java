@@ -32,7 +32,32 @@ public class DataInitializer {
         // Instead of processing all the text as one large piece,
         // we divide it into smaller chunks.
         // This process is called chunking.
-        TokenTextSplitter splitter = new TokenTextSplitter();
+
+        // If we wanted default chunk size, we can use the default constructor:
+        // default values will be
+
+        // TokenTextSplitter splitter = new TokenTextSplitter();
+
+        // Parameter	            Default	         Meaning
+        // chunkSize	            800 tokens	     Target maximum size of each chunk
+        // minChunkSizeChars	    350 characters   Minimum character length used when looking for a suitable punctuation boundary
+        // minChunkLengthToEmbed	5 characters	 Minimum chunk length to include in output
+        // maxNumChunks	            10,000	         Maximum number of chunks generated
+        // keepSeparator	        true	         Whether to retain separators such as newlines
+        // punctuationMarks	        ., ?, !, \n	     Characters used to find suitable splitting points
+        TokenTextSplitter splitter = new TokenTextSplitter(500, 30, 5, 500, true);
+
+        //These are punctuation marks used as splitting separators, not just punctuation being added to the text. .withPunctuationMarks(List.of('.', '?', '!', '\n'))
+        // If we want to customize the punctuation marks used for splitting,
+        // we can use the builder pattern to create a TokenTextSplitter instance.
+        //        TokenTextSplitter splitter = TokenTextSplitter.builder()
+        //        .withChunkSize(500)
+        //        .withMinChunkSizeChars(30)
+        //        .withMinChunkLengthToEmbed(5)
+        //        .withMaxNumChunks(500)
+        //        .withKeepSeparator(true)
+        //        .withPunctuationMarks(List.of('.', '?', '!', '\n'))
+        //        .build();
 
         // Convert the text chunks into Spring AI Document objects
         // Instead of creating and adding each Document one by one,
