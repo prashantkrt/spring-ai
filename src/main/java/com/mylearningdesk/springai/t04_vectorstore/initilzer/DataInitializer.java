@@ -45,7 +45,13 @@ public class DataInitializer {
         // maxNumChunks	            10,000	         Maximum number of chunks generated
         // keepSeparator	        true	         Whether to retain separators such as newlines
         // punctuationMarks	        ., ?, !, \n	     Characters used to find suitable splitting points
-        TokenTextSplitter splitter = new TokenTextSplitter(500, 30, 5, 500, true);
+
+        //- 100 – Target chunk size of 100 tokens.
+        //- 50 – Minimum chunk size in characters used for finding split boundaries.
+        //- 15 – Minimum chunk length in characters for embedding.
+        //- 1000 – Maximum number of chunks (and therefore output Documents).
+        //- false – Do not retain the separator when splitting.
+        TokenTextSplitter splitter = new TokenTextSplitter(100, 50, 15, 1000, false);
 
         //These are punctuation marks used as splitting separators, not just punctuation being added to the text. .withPunctuationMarks(List.of('.', '?', '!', '\n'))
         // If we want to customize the punctuation marks used for splitting,
