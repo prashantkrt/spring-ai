@@ -1,0 +1,28 @@
+services:
+  pgvector:
+    image: pgvector/pgvector:pg16
+    labels:
+      app: spring-ai
+      service: pgvector
+      environment: development
+    environment:
+      POSTGRES_DB: my-db
+      POSTGRES_PASSWORD: root
+      POSTGRES_USER: admin
+    ports:
+      - "5432:5432"
+
+## Start PGVector
+#  docker compose up
+
+#  # Start PGVector in detached mode (background)
+#  docker compose up -d
+
+#  # Check running containers
+#  docker compose ps
+
+#  # View logs
+#  docker compose logs -f pgvector
+
+#  # Stop containers
+#  docker compose down

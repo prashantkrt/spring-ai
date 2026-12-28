@@ -10,8 +10,14 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class SimpleDataStoreAppConfig {
 
+    //don't need any additional database dependency like PostgreSQL or Redis.
     @Bean(name = "simpleVectorStore")
     public VectorStore getVectorStore(@Qualifier("openAiEmbeddingModel")EmbeddingModel embeddingModel) {
         return SimpleVectorStore.builder(embeddingModel).build();
     }
+    //SimpleVectorStore is an in-memory Vector Store.
+    //That means it stores embeddings and documents in your application's RAM.
+    //- Temporary data: Yes, by default.
+    //- Permanent storage: No, not by default.
+    //- Application restart: Data is lost unless you explicitly save and reload the store using its supported persistence mechanism.
 }

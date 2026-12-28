@@ -16,6 +16,33 @@ spring:
           model: llama3.1:8b
           temperature: 0.7
 
+    # Spring AI PGVector configuration
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        table-name: vector_store
+        # The dimensions of the vector embeddings.
+        # example float array: [0.123, 0.456, 0.789, 0.234, ...]
+        dimensions: 1536
+
+  # PostgreSQL datasource configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/my-db
+    username: admin
+    password: root
+    driver-class-name: org.postgresql.Driver
+  # JPA and Hibernate configuration
+  jpa:
+    show-sql: true
+    hibernate:
+      # Hibernate will not automatically create, update or drop tables.
+      # PGVector schema initialization is handled separately by Spring AI.
+      ddl-auto: none
+    properties:
+      hibernate:
+        format_sql: true
+
+
 
 #  Temperature	Response behaviour
 #  0.0	Most deterministic and focused

@@ -14,12 +14,13 @@ import java.util.List;
 public class ProductRecommendationServiceImpl implements ProductRecommendationService {
 
     @Autowired
-    @Qualifier("simpleVectorStore")
+    // @Qualifier("simpleVectorStore")
+    @Qualifier("vectorStore") // Default bean name for the auto-configured PGVectorStore
     private VectorStore vectorStore;
 
     @Override
     public List<Document> recommendProducts(String query) {
-       return vectorStore.similaritySearch(query);
+        return vectorStore.similaritySearch(query);
     }
 
     // how many recommendations we want to return, we can add a parameter for that
