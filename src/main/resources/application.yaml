@@ -42,6 +42,11 @@ spring:
       hibernate:
         format_sql: true
 
+  # Spring Boot Docker Compose integration
+  docker:
+    compose:
+      file: "/Users/prashant/Documents/Spring AI/Sping-ai-code/src/main/java/com/mylearningdesk/springai/t04_vectorstore/t02_pgvector/config/docker-compose.yml"
+      lifecycle-management: start-and-stop
 
 
 #  Temperature	Response behaviour
