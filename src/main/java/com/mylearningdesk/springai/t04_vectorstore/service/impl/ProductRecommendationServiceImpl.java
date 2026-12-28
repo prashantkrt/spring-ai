@@ -15,7 +15,8 @@ public class ProductRecommendationServiceImpl implements ProductRecommendationSe
 
     @Autowired
     // @Qualifier("simpleVectorStore")
-    @Qualifier("vectorStore") // Default bean name for the auto-configured PGVectorStore
+    // @Qualifier("vectorStore") // Default bean name for the auto-configured PGVectorStore
+    @Qualifier("redisVectorStore") // Use the RedisVectorStore bean
     private VectorStore vectorStore;
 
     @Override

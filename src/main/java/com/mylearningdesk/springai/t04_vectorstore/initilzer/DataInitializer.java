@@ -17,13 +17,20 @@ public class DataInitializer {
 
     @Autowired
     // @Qualifier("simpleVectorStore")
-    @Qualifier("vectorStore") // Injects the auto-configured PGVectorStore bean.
+    // @Qualifier("vectorStore") // Injects the auto-configured PGVectorStore bean.
     // Spring AI automatically creates this VectorStore bean when the
     // spring-ai-pgvector-store dependency is included and PGVector is configured.
     // PGVectorStore uses PostgreSQL to persist documents, embeddings and metadata.
     // We use the same VectorStore bean for both inserting documents and performing
     // similarity searches, ensuring data is stored and retrieved from PostgreSQL.
+
+    @Qualifier("redisVectorStore") // Injects the RedisVectorStore bean.
+    // Spring AI automatically creates this VectorStore bean when the
+    // spring-ai-redis-store dependency is included and Redis is configured.
+    // RedisVectorStore uses Redis to persist documents, embeddings and metadata.
     private VectorStore vectorStore;
+
+
 
     @PostConstruct
     public void initializeData() {

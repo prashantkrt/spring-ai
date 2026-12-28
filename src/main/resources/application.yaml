@@ -25,6 +25,29 @@ spring:
         # example float array: [0.123, 0.456, 0.789, 0.234, ...]
         dimensions: 1536
 
+      redis:
+        initialize-schema: true
+        # Initializes the Redis Search index if it does not exist.
+        index-name: product-index
+        # Name of the Redis Search index.
+        prefix: "product:"
+        # Prefix used for Redis keys storing vector documents.
+
+  # Redis connection configuration
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      # Redis server hostname (default: localhost).
+
+      port: ${REDIS_PORT:6379}
+      # Redis server port (default: 6379).
+      # Matches the port exposed in docker-compose-redis.yml.
+      username: ${REDIS_USERNAME:default}
+      # Redis ACL username. The default Redis user is "default".
+      password: ${REDIS_PASSWORD:}
+      # Redis authentication password.
+      # Empty by default when authentication is not enabled.
+
   # PostgreSQL datasource configuration
   datasource:
     url: jdbc:postgresql://localhost:5432/my-db
@@ -45,9 +68,10 @@ spring:
   # Spring Boot Docker Compose integration
   docker:
     compose:
-      file: "/Users/prashant/Documents/Spring AI/Sping-ai-code/src/main/java/com/mylearningdesk/springai/t04_vectorstore/t02_pgvector/config/docker-compose.yml"
+      file:
+        - "/Users/prashant/Documents/Spring AI/Sping-ai-code/src/main/java/com/mylearningdesk/springai/t04_vectorstore/t02_pgvector/config/docker-compose.yml"
+        - "/Users/prashant/Documents/Spring AI/Sping-ai-code/src/main/java/com/mylearningdesk/springai/t04_vectorstore/t03_redisdatastore/config/docker-compose.yaml"
       lifecycle-management: start-and-stop
-
 
 #  Temperature	Response behaviour
 #  0.0	Most deterministic and focused
