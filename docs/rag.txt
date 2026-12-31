@@ -6,7 +6,9 @@ or external knowledge instead of relying only on its pre-trained knowledge.
 
 RAG = Search relevant information + Give it to LLM + Generate an answer.
 ** : The LLM itself does the processing and reasoning.
+
 RAG (Retrieval-Augmented Generation) is a technique where we search for relevant information from our own data and pass that information to an LLM along with the user's question so it can generate an answer.
+
 What are we doing before RAG?
 =============================
 In Spring AI project, we are doing something like this:

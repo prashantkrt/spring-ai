@@ -24,6 +24,25 @@ public class DataInitializer {
     // We use the same VectorStore bean for both inserting documents and performing
     // similarity searches, ensuring data is stored and retrieved from PostgreSQL.
 
+    //@Configuration
+    //public class VectorStoreConfig {
+    //
+    //    @Bean("pgVectorStore")
+    //    public VectorStore pgVectorStore(...) {
+    //        return ...;
+    //    }
+    //
+    //    @Bean("redisVectorStore")
+    //    public VectorStore redisVectorStore(...) {
+    //        return ...;
+    //    }
+    //
+    //    @Bean("simpleVectorStore")
+    //    public VectorStore simpleVectorStore(...) {
+    //        return ...;
+    //    }
+    //}
+
     @Qualifier("redisVectorStore") // Injects the RedisVectorStore bean.
     // Spring AI automatically creates this VectorStore bean when the
     // spring-ai-redis-store dependency is included and Redis is configured.
