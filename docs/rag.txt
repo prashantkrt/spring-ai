@@ -1,0 +1,74 @@
+RAG stands for Retrieval-Augmented Generation.
+==============================================
+
+RAG is an AI technique that allows an LLM (Large Language Model) to generate answers using your own data
+or external knowledge instead of relying only on its pre-trained knowledge.
+
+RAG = Search relevant information + Give it to LLM + Generate an answer.
+** : The LLM itself does the processing and reasoning.
+RAG (Retrieval-Augmented Generation) is a technique where we search for relevant information from our own data and pass that information to an LLM along with the user's question so it can generate an answer.
+What are we doing before RAG?
+=============================
+In Spring AI project, we are doing something like this:
+1. Taking product information from a text file.
+2. Splitting that information into smaller chunks using TokenTextSplitter.
+3. Converting each chunk into an embedding using EmbeddingModel.
+4. Storing those embeddings in PGVector or Redis Vector Database.
+
+But here's the important question:
+How will an LLM like OpenAI know what information is stored inside your PGVector database?
+It doesn't automatically know!
+
+2. So why do we need RAG?
+Imagine:
+Your PGVector database contains:
+- Product A: Wireless Headphones – $49
+- Product B: Bluetooth Speaker – $35
+- Product C: Smart Watch – $99
+
+Now a user asks:
+"Which headphones do you have, and what is their price?"
+
+We need a mechanism to:
+1. Take the user's question.
+2. Search PGVector for relevant product information.
+3. Retrieve the matching product details.
+4. Pass those details along with the user's question to OpenAI.
+5. OpenAI generates a meaningful answer.
+This complete process is called RAG.
+
+- Embedding Model: Converts questions and documents into vectors.
+- Retriever: Finds relevant documents from the Vector Database.
+- Prompt Template: Structures the question and retrieved context for the LLM.
+- LLM: Processes the prompt and generates the answer.
+- Output Parser: Optionally converts the LLM response into a required format, such as JSON.
+
+
+1. RAG retrieval: Searches your vector database for relevant headphone products.
+2. Vector Database: Returns matching product descriptions and prices.
+3. RAG augmentation: Passes the user's question and retrieved product details to the LLM.
+4. LLM: Analyses the available information and generates an answer.
+5. Response: Returns the answer to the user.
+
+
+- Embedding: Converts text into numerical vectors.
+- Vector Database: Stores vectors and helps find relevant information.
+- Retrieval: Finds the relevant information from the database.
+- RAG: Connects retrieval with the LLM so it can answer using that information.
+
+RAG is a technique that retrieves relevant information from an external data source, such as a Vector Database, and provides it to an LLM along with the user's question to generate an informed answer.
+Remember: Vector Database is one component used in RAG. RAG is the overall approach, not another database.
+
+
+LLM stands for Large Language Model.
+
+It is a trained AI model that can:
+- Understand natural language.
+- Understand the meaning and context of questions.
+- Identify relationships between information.
+- Perform reasoning and problem-solving.
+- Generate human-readable answers.
+So, an LLM is not just a storage system containing large amounts of text. It is a trained neural network that processes input and predicts the next tokens to generate a response.
+
+And RAG provides additional information during inference. It does not retrain the LLM.
+The LLM is the brain. The Vector Database is its external knowledge store. RAG is the mechanism that brings relevant knowledge to the brain.
