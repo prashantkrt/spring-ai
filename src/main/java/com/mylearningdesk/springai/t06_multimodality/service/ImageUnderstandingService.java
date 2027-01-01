@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.stereotype.Service;
 import org.springframework.util.MimeType;
+import org.springframework.util.MimeTypeUtils;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
@@ -23,39 +24,48 @@ public class ImageUnderstandingService {
     private ChatClient chatClient;
 
     public String describeImage(MultipartFile image) {
-        try {
-            String contentType = image.getContentType();
-           if(contentType == null) {
-                throw new IllegalArgumentException("Uploaded file is not an image");
-            }
-            Media media = new Media(
-                    MimeType.valueOf(contentType),
-                    new ByteArrayResource(image.getBytes())
-            );
-
+        return chatClient.prompt()
+                .system("You are an AI assistant that describes images in detail.")
+                .user(userSpec -> {
+                    userSpec.text("Describe this image in detail. Explain what is visible in it.");
+                    userSpec.media(MimeTypeUtils.IMAGE_JPEG, image.getResource());
+                })
+                .call()
+                .content();
+//        try {
+//            String contentType = image.getContentType();
+//           if(contentType == null) {
+//                throw new IllegalArgumentException("Uploaded file is not an image");
+//            }
+//            Media media = new Media(
+//                    MimeType.valueOf(contentType),
+//                    new ByteArrayResource(image.getBytes())
+//            );
 //            return chatClient.prompt()
-//                    .user(new Consumer<UserMessage.Builder>() {
-//
+//                    .user(new Consumer<ChatClient.PromptUserSpec>() {
 //                        @Override
-//                        public void accept(UserMessage.Builder userSpec) {
+//                        public void accept(ChatClient.PromptUserSpec userSpec) {
 //                            userSpec.text("Describe this image in detail.");
 //                            userSpec.media(media);
 //                        }
-//
 //                    })
 //                    .call()
 //                    .content();
-            return chatClient.prompt()
-                    .system("You are an AI assistant that describes images in detail.")
-                    .user(userSpec -> {
-                        userSpec.text("Describe this image in detail. Explain what is visible in it.");
-                        userSpec.media(media);
-                    })
-                    .call()
-                    .content();
-        } catch (IOException exception) {
-            throw new RuntimeException("Unable to read uploaded image", exception);
-        }
+
+              // or using lambda expression
+//            return chatClient.prompt()
+//                    .system("You are an AI assistant that describes images in detail.")
+//                    .user(userSpec -> {
+//                        userSpec.text("Describe this image in detail. Explain what is visible in it.");
+//                        userSpec.media(media);
+//                    })
+//                    .call()
+//                    .content();
+
+//        } catch (IOException exception) {
+//            throw new RuntimeException("Unable to read uploaded image", exception);
+//        }
+
     }
 
     public String describeImage(MultipartFile image, String query) {
