@@ -1,6 +1,6 @@
 package com.mylearningdesk.springai.t06_multimodality.controller;
 
-import com.mylearningdesk.springai.t06_multimodality.service.MultimodalityService;
+import com.mylearningdesk.springai.t06_multimodality.service.ImageGenerationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class ImageGenerationController {
 
     @Autowired
-    private MultimodalityService multimodalityService;
+    private ImageGenerationService multimodalityService;
 
     @GetMapping("/generate-image")
     public ResponseEntity<byte[]> generateImage(@RequestParam(name = "describeImage", required = true, defaultValue = "smiling face") String describeImage) {
