@@ -1,0 +1,19 @@
+Multimodality in AI means the ability of an AI system to understand, process, and work with multiple types of data (modalities), rather than just text.
+
+In simple words, an AI model can work with text, images, audio, and video together.
+
+
+Example of multimodality
+Imagine you upload a screenshot of a Java error and ask:
+"What is this error, and how can I fix it?"
+A multimodal AI model can:
+1. Analyse the uploaded screenshot.
+2. Read the error message from the image.
+3. Understand your text question.
+4. Explain the error and suggest a Java code fix.
+It combines image understanding and text understanding.
+
+- Text-based RAG: Retrieve relevant documents and answer questions.
+- Multimodal RAG: Retrieve and understand information from text, images, audio, and other modalities.
+
+Multimodality = AI's ability to understand and work with multiple forms of information.

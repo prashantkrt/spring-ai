@@ -8,6 +8,22 @@ spring:
   ai:
     openai:
       api-key: ${OPENAI_API_KEY}
+      # Text embedding configuration
+      embedding:
+        options:
+          model: text-embedding-3-small
+
+      # Image generation configuration
+      image:
+        options:
+          model: gpt-image-2
+#          model: text-embedding-3-large
+#    Model	Purpose
+#    GPT-4o	Understands text and images
+#    DALL-E 3	Generates images
+#    GPT Image 1	Generates images
+#    text-embedding-3-small	Generates text embeddings
+
 
     ollama:
       base-url: http://localhost:11434
