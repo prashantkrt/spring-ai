@@ -5,6 +5,11 @@ spring:
   application:
     name: ${SPRING_APPLICATION_NAME:Spring-ai-code}
 
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
   ai:
     openai:
       api-key: ${OPENAI_API_KEY}

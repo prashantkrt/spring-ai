@@ -1,6 +1,6 @@
-package com.mylearningdesk.springai.t06_multimodality.controller;
+package com.mylearningdesk.springai.t06_multimodality.controller.image;
 
-import com.mylearningdesk.springai.t06_multimodality.service.ImageUnderstandingService;
+import com.mylearningdesk.springai.t06_multimodality.service.image.ImageUnderstandingService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;

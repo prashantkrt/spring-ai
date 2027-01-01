@@ -1,10 +1,7 @@
-package com.mylearningdesk.springai.t06_multimodality.service;
+package com.mylearningdesk.springai.t06_multimodality.service.image;
 
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.content.Media;
-import org.springframework.ai.embedding.EmbeddingModel;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.core.io.ByteArrayResource;

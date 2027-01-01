@@ -1,6 +1,6 @@
-package com.mylearningdesk.springai.t06_multimodality.controller;
+package com.mylearningdesk.springai.t06_multimodality.controller.image;
 
-import com.mylearningdesk.springai.t06_multimodality.service.ImageGenerationService;
+import com.mylearningdesk.springai.t06_multimodality.service.image.ImageGenerationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
