@@ -1,26 +1,31 @@
 package com.mylearningdesk.springai.t06_multimodality.service.audio;
 
-import org.springframework.ai.audio.tts.TextToSpeechModel;
 import org.springframework.ai.audio.tts.TextToSpeechPrompt;
 import org.springframework.ai.audio.tts.TextToSpeechResponse;
-import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.ai.openai.OpenAiAudioSpeechModel;
+import org.springframework.ai.openai.OpenAiAudioSpeechOptions;
+import org.springframework.ai.openai.api.OpenAiAudioApi;
 import org.springframework.stereotype.Service;
 
 @Service
 public class AudioGenerationService {
 
-    private final TextToSpeechModel textToSpeechModel;
+    private final OpenAiAudioSpeechModel openAiAudioSpeechModel;
 
-    public AudioGenerationService(TextToSpeechModel textToSpeechModel) {
-        this.textToSpeechModel = textToSpeechModel;
+    public AudioGenerationService(OpenAiAudioSpeechModel openAiAudioSpeechModel) {
+        this.openAiAudioSpeechModel = openAiAudioSpeechModel;
     }
 
     public byte[] generateAudio(String text) {
-        // Convert text into speech and return audio bytes
-        TextToSpeechResponse response =
-                textToSpeechModel.call(new TextToSpeechPrompt(text));
+        OpenAiAudioSpeechOptions options =
+                OpenAiAudioSpeechOptions.builder()
+                        .model("tts-1")
+                        .voice(OpenAiAudioApi.SpeechRequest.Voice.NOVA)
+                        .speed(1.0)
+                        .build();
+
+        TextToSpeechPrompt prompt = new TextToSpeechPrompt(text, options);
+        TextToSpeechResponse response = openAiAudioSpeechModel.call(prompt);
         return response.getResult().getOutput();
     }
 }

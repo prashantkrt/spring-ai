@@ -3,6 +3,7 @@ package com.mylearningdesk.springai.t06_multimodality.service.audio;
 import org.springframework.ai.audio.transcription.AudioTranscriptionPrompt;
 import org.springframework.ai.openai.OpenAiAudioTranscriptionModel;
 import org.springframework.ai.openai.OpenAiAudioTranscriptionOptions;
+import org.springframework.ai.openai.api.OpenAiAudioApi;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -30,6 +31,9 @@ public class AudioToTextGenerationService {
                                         "Avoid unnecessary filler words and repetitions."
                         )
                         .temperature(0.0f)               // More consistent transcription
+                        .responseFormat(
+                                OpenAiAudioApi.TranscriptResponseFormat.TEXT
+                        )
                         .build();
         AudioTranscriptionPrompt prompt = new AudioTranscriptionPrompt(audioFile.getResource(), options);
         return transcriptionModel.call(prompt).getResult().getOutput();
