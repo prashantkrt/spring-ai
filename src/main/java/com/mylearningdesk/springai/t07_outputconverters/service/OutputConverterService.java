@@ -8,6 +8,7 @@ import org.springframework.ai.converter.BeanOutputConverter;
 import org.springframework.ai.converter.ListOutputConverter;
 import org.springframework.ai.converter.MapOutputConverter;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.core.convert.support.DefaultConversionService;
 import org.springframework.stereotype.Service;
 
@@ -284,6 +285,50 @@ public class OutputConverterService {
                 .content();
 
         // Convert LLM response into Map<String, Object>
+        return converter.convert(response);
+    }
+    //=====================================================================================//
+    // BeanOutputConverter with List<MovieRecommendation>
+   // Converts the LLM JSON array into a List<MovieRecommendation>.
+    public List<MovieRecommendation> getMovieRecommendations(String movieName) {
+
+        // Define the expected response type as a list of MovieRecommendation objects.
+        BeanOutputConverter<List<MovieRecommendation>> converter =
+                new BeanOutputConverter<>(
+                        new ParameterizedTypeReference<List<MovieRecommendation>>() {}
+                );
+
+        // Define the prompt template.
+        String promptTemplateString = """
+            Recommend 5 movies similar to {movieName}.
+
+            For each movie, provide:
+            1. Movie name
+            2. Release year
+            3. Genre
+            4. Duration
+            5. Brief description
+
+            {format}
+            """;
+
+        // Create PromptTemplate.
+        PromptTemplate promptTemplate = new PromptTemplate(promptTemplateString);
+
+        // Pass dynamic values to the prompt template.
+        Map<String, Object> params = new HashMap<>();
+        params.put("movieName", movieName);
+        params.put("format", converter.getFormat());
+
+        // Create the final Prompt.
+        Prompt prompt = promptTemplate.create(params);
+
+        // Send prompt to LLM and get the response.
+        String response = chatClient.prompt(prompt)
+                .call()
+                .content();
+
+        // Convert JSON response into List<MovieRecommendation>.
         return converter.convert(response);
     }
 }
