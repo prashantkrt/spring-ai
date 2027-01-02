@@ -1,0 +1,240 @@
+Output Converters in Spring AI are used to convert the LLM's text response into structured Java data types.
+
+Instead of manually processing plain text, we can convert the response directly into:
+
+1. Java Object (POJO / Record)
+2. Java Map
+3. Java List
+
+MAIN OUTPUT CONVERTERS:
+
+1. BeanOutputConverter
+2. MapOutputConverter
+3. ListOutputConverter
+
+
+==================================================
+2. BEAN OUTPUT CONVERTER
+==================================================
+
+PURPOSE:
+
+BeanOutputConverter converts the LLM response into a Java object (POJO or Record).
+
+WHEN TO USE:
+
+When you know the response structure in advance and want the LLM response mapped to a specific Java class.
+
+EXAMPLE:
+
+Suppose we want the LLM to generate course details.
+
+STEP 1: CREATE A JAVA RECORD
+
+public record CourseDetails(
+        String courseName,
+        String duration,
+        String level,
+        List<String> skills
+) {}
+
+STEP 2: CREATE BEAN OUTPUT CONVERTER
+
+BeanOutputConverter<CourseDetails> converter =
+        new BeanOutputConverter<>(CourseDetails.class);
+
+STEP 3: GET FORMAT INSTRUCTIONS
+
+String format = converter.getFormat();
+
+This generates formatting instructions based on the Java record.
+
+STEP 4: SEND PROMPT TO LLM
+
+String response = chatClient.prompt()
+        .user(u -> u.text("""
+                Generate course details for Spring Boot.
+                {format}
+                """)
+                .param("format", format))
+        .call()
+        .content();
+
+STEP 5: CONVERT RESPONSE INTO JAVA OBJECT
+
+CourseDetails courseDetails = converter.convert(response);
+
+EXPECTED LLM RESPONSE (JSON):
+
+{
+  "courseName": "Spring Boot Development",
+  "duration": "3 Months",
+  "level": "Intermediate",
+  "skills": [
+    "Spring Boot",
+    "Spring Data JPA",
+    "REST APIs",
+    "Microservices"
+  ]
+}
+
+FINAL JAVA OUTPUT:
+
+CourseDetails(
+    courseName="Spring Boot Development",
+    duration="3 Months",
+    level="Intermediate",
+    skills=[Spring Boot, Spring Data JPA, REST APIs, Microservices]
+)
+
+IMPORTANT:
+
+The response is converted into a CourseDetails Java object.
+
+We can access its properties using:
+
+courseDetails.courseName();
+courseDetails.duration();
+courseDetails.level();
+courseDetails.skills();
+
+
+==================================================
+3. MAP OUTPUT CONVERTER
+==================================================
+
+PURPOSE:
+
+MapOutputConverter converts the LLM response into a Java Map<String, Object>.
+
+WHEN TO USE:
+
+When the response structure is dynamic and we don't want to create a separate POJO or Java record.
+
+EXAMPLE:
+
+Suppose we want the LLM to generate information about Spring Boot.
+
+STEP 1: CREATE MAP OUTPUT CONVERTER
+
+MapOutputConverter converter = new MapOutputConverter();
+
+STEP 2: GET FORMAT INSTRUCTIONS
+
+String format = converter.getFormat();
+
+STEP 3: SEND PROMPT TO LLM
+
+String response = chatClient.prompt()
+        .user(u -> u.text("""
+                Provide details about Spring Boot.
+                {format}
+                """)
+                .param("format", format))
+        .call()
+        .content();
+
+STEP 4: CONVERT RESPONSE INTO MAP
+
+Map<String, Object> courseDetails =
+        converter.convert(response);
+
+EXPECTED LLM RESPONSE (JSON):
+
+{
+  "courseName": "Spring Boot Development",
+  "duration": "3 Months",
+  "level": "Intermediate",
+  "students": 500,
+  "popular": true
+}
+
+FINAL JAVA OUTPUT:
+
+{
+    courseName=Spring Boot Development,
+    duration=3 Months,
+    level=Intermediate,
+    students=500,
+    popular=true
+}
+
+ACCESS INDIVIDUAL VALUES:
+
+String courseName =
+        (String) courseDetails.get("courseName");
+
+Integer students =
+        (Integer) courseDetails.get("students");
+
+IMPORTANT:
+
+The response is converted into a Java Map.
+
+The keys and values can be accessed using the get() method.
+
+
+==================================================
+4. LIST OUTPUT CONVERTER
+==================================================
+
+PURPOSE:
+
+ListOutputConverter converts a comma-separated LLM response into a Java List<String>.
+
+WHEN TO USE:
+
+When we only need a list of values and don't need a separate Java POJO or Map.
+
+EXAMPLE:
+
+Suppose we want the LLM to generate five important Spring Boot features.
+
+STEP 1: CREATE LIST OUTPUT CONVERTER
+
+ListOutputConverter converter =
+        new ListOutputConverter(new DefaultConversionService());
+
+STEP 2: GET FORMAT INSTRUCTIONS
+
+String format = converter.getFormat();
+
+STEP 3: SEND PROMPT TO LLM
+
+String response = chatClient.prompt()
+        .user(u -> u.text("""
+                List five important features of Spring Boot.
+                {format}
+                """)
+                .param("format", format))
+        .call()
+        .content();
+
+STEP 4: CONVERT RESPONSE INTO LIST
+
+List<String> features = converter.convert(response);
+
+EXPECTED LLM RESPONSE:
+
+Auto Configuration, Starter Dependencies,
+Embedded Servers, Spring Boot Actuator,
+Externalized Configuration
+
+FINAL JAVA OUTPUT:
+
+[
+    "Auto Configuration",
+    "Starter Dependencies",
+    "Embedded Servers",
+    "Spring Boot Actuator",
+    "Externalized Configuration"
+]
+
+ITERATE OVER THE LIST:
+
+features.forEach(System.out::println);
+
+IMPORTANT:
+
+The response is converted into a Java List<String>.
+
